@@ -1,0 +1,16 @@
+[Unit]
+Description=RefurbAlerts Stripe Webhook Server
+After=network.target
+
+[Service]
+Type=simple
+User=openclaw
+WorkingDirectory=/home/openclaw/.openclaw/workspace/refurb-alerts-site
+ExecStart=/home/openclaw/.openclaw/workspace/refurb-alerts-site/run_webhook.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
