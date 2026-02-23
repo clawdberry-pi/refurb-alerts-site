@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refurb Alerts — Never miss an Apple refurbished restock</title>
+  <meta name="description" content="Get instant email alerts when Apple restocks refurbished MacBook Pros, MacBook Airs, and iPad Pros. $5/month. Cancel anytime." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #222;
+      --text: #f0f0f0;
+      --muted: #888;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --green: #30d158;
+      --red: #ff453a;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    nav a.btn-nav {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.45rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a.btn-nav:hover { background: var(--accent-hover); text-decoration: none; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0,113,227,0.15);
+      color: #60aaff;
+      border: 1px solid rgba(0,113,227,0.3);
+      border-radius: 20px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #1e1e1e; text-decoration: none; }
+    .price-note { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+
+    /* ALERT PREVIEW */
+    .section { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-label {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .alert-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 520px;
+      margin: 0 auto 4rem;
+      font-size: 0.92rem;
+    }
+    .alert-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .alert-icon {
+      width: 36px; height: 36px;
+      background: rgba(0,113,227,0.15);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .alert-from { font-weight: 600; font-size: 0.95rem; }
+    .alert-time { color: var(--muted); font-size: 0.8rem; }
+    .alert-subject { font-weight: 600; font-size: 1rem; margin-bottom: 0.75rem; }
+    .alert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: rgba(48,209,88,0.08);
+      border: 1px solid rgba(48,209,88,0.2);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .alert-item-name { font-size: 0.88rem; color: var(--text); }
+    .alert-item-price { font-size: 0.88rem; font-weight: 600; color: var(--green); white-space: nowrap; margin-left: 1rem; }
+    .alert-footer { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); text-align: center; }
+    .alert-footer a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1.25rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .caption { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 1rem; }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .step-num {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    /* PRODUCTS */
+    .products { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+    .product-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* PRICING */
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 400px;
+      margin: 2rem auto 0;
+      text-align: center;
+    }
+    .pricing-card h2 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .price { font-size: 3rem; font-weight: 700; letter-spacing: -0.04em; margin: 1rem 0 0.25rem; }
+    .price sup { font-size: 1.5rem; vertical-align: super; font-weight: 600; }
+    .price sub { font-size: 1rem; font-weight: 400; color: var(--muted); }
+    .pricing-features { list-style: none; margin: 1.5rem 0 2rem; text-align: left; }
+    .pricing-features li { padding: 0.4rem 0; font-size: 0.9rem; color: var(--muted); }
+    .pricing-features li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* FAQ */
+    .faq { max-width: 680px; margin: 2rem auto 0; }
+    .faq-item { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .faq-a { color: var(--muted); font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 4rem;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Refurb<span>Alerts</span></div>
+    <a href="#pricing" class="btn-nav">Get Started — $5/mo</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">🔔 Real-time restock alerts</div>
+    <h1>Stop refreshing.<br/>Start <em>saving</em>.</h1>
+    <p>Apple refurbished Macs sell out fast. We watch 24/7 and email you the second something restocks — before it's gone again.</p>
+    <div class="cta-group">
+      <a href="#pricing" class="btn-primary">Start for $5/month →</a>
+      <a href="#how-it-works" class="btn-secondary">How it works</a>
+    </div>
+    <p class="price-note">Cancel anytime. No commitments.</p>
+  </section>
+
+  <!-- ALERT PREVIEW -->
+  <div class="section" style="padding-top: 0;">
+    <p class="section-label">What you'll receive</p>
+    <div class="alert-preview">
+      <div class="alert-header">
+        <div class="alert-icon">🔔</div>
+        <div>
+          <div class="alert-from">RefurbAlerts</div>
+          <div class="alert-time">just now</div>
+        </div>
+      </div>
+      <div class="alert-subject">🆕 3 MacBook Pro restocks detected</div>
+      <div class="alert-item">
+        <span class="alert-item-name">MacBook Pro 14" M4 Pro · 24GB · 512GB · Space Black</span>
+        <span class="alert-item-price">$1,699</span>
+      </div>
+      <div class="alert-item">
+        <span class="alert-item-name">MacBook Pro 16" M4 Max · 48GB · 1TB · Silver</span>
+        <span class="alert-item-price">$2,999</span>
+      </div>
+      <div class="alert-item">
+        <span class="alert-item-name">MacBook Pro 14" M4 · 16GB · 256GB · Midnight</span>
+        <span class="alert-item-price">$1,199</span>
+      </div>
+      <div class="alert-footer">
+        <a href="#">Shop now on Apple →</a>
+      </div>
+    </div>
+    <p class="caption">Instant email delivered the moment it appears on Apple's refurb store</p>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" id="how-it-works">
+    <p class="section-title">Simple and automatic</p>
+    <p class="section-sub">Set it and forget it. We handle the watching.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Subscribe</h3>
+        <p>Sign up in 30 seconds. Choose which products you care about.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We watch 24/7</h3>
+        <p>Our bot checks Apple's refurb store every 5 minutes, day and night.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>You get the email</h3>
+        <p>The moment a new listing appears, you're notified — with a direct link to buy.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>You save hundreds</h3>
+        <p>Apple refurbs are 15–25% off retail, fully certified, with a warranty.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="section" style="padding-top: 0; text-align: center;">
+    <p class="section-label">Products we watch</p>
+    <div class="products">
+      <span class="product-chip">💻 MacBook Pro (all sizes)</span>
+      <span class="product-chip">💻 MacBook Air (M2, M3, M4)</span>
+      <span class="product-chip">📱 iPad Pro</span>
+      <span class="product-chip">More coming soon</span>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="section" id="pricing">
+    <p class="section-title">One simple price</p>
+    <p class="section-sub">One great deal pays for years of alerts.</p>
+    <div class="pricing-card">
+      <h2>RefurbAlerts</h2>
+      <div class="price"><sup>$</sup>5<sub>/month</sub></div>
+      <ul class="pricing-features">
+        <li>Alerts every 5 minutes, around the clock</li>
+        <li>MacBook Pro, MacBook Air &amp; iPad Pro</li>
+        <li>Instant email delivery</li>
+        <li>Direct links to Apple's store</li>
+        <li>Cancel anytime — no lock-in</li>
+      </ul>
+      <a href="STRIPE_PAYMENT_LINK_HERE" class="btn-primary" style="display:block; text-align:center;">Get Started →</a>
+      <p style="color:var(--muted); font-size:0.8rem; margin-top:1rem;">Secure payment via Stripe</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <p class="section-title">FAQ</p>
+    <div class="faq">
+      <div class="faq-item">
+        <p class="faq-q">How fast are the alerts?</p>
+        <p class="faq-a">We check Apple's refurb store every 5 minutes. New listings trigger an email within minutes of appearing.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Which products do you cover?</p>
+        <p class="faq-a">Currently MacBook Pro, MacBook Air, and iPad Pro. We're adding more Apple products soon.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Do I need an Apple ID or any special account?</p>
+        <p class="faq-a">Nope. Just your email address. We alert you; you buy directly on Apple's website.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I cancel anytime?</p>
+        <p class="faq-a">Yes. Cancel with one click from any email we send you, or reply to any alert and we'll cancel immediately.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Is this affiliated with Apple?</p>
+        <p class="faq-a">No. We're independent. We simply watch Apple's public refurbished store and alert you to changes.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 RefurbAlerts · Not affiliated with Apple Inc.</p>
+  </footer>
+
+</body>
+</html>
